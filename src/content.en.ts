@@ -367,13 +367,13 @@ export const PLATES_EN: Record<string, PlateText> = {
       heading: 'Political commentary in my own voice, opinions about our times.',
       lead: 'On my Instagram and TikTok accounts I explain laws, cost of living, housing, wages and cultural issues in short Reels, with sources and in an engaging way. I speak to people who feel life getting tighter and want to understand who decides and who profits.',
       stats: [
-        { value: '24.5k', label: 'followers on Instagram' },
+        { value: '24.7k', label: 'followers on Instagram' },
         { value: '12k', label: 'followers on TikTok' },
-        { value: '4.3M', label: 'views in the last 3 months (Instagram)' },
-        { value: '901k', label: 'accounts reached in the last 3 months (Instagram)' },
-        { value: '157', label: 'Reels published' },
+        { value: '4.7M', label: 'views in the last 3 months (Instagram)' },
+        { value: '921k', label: 'accounts reached in the last 3 months (Instagram)' },
+        { value: '163', label: 'Reels published' },
       ],
-      statsNote: 'Instagram API data as of 11 November 2026.',
+      statsNote: 'Instagram API data as of 4 December 2026.',
       sections: [
         {
           title: 'How I work',

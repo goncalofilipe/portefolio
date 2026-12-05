@@ -520,13 +520,13 @@ export const PLATES: Plate[] = [
       heading: 'Comentário político em voz própria, opiniões sobre o nosso tempo.',
       lead: 'Nas minhas contas de Instagram e TikTok explico leis, custo de vida, habitação, salários e questões culturais em Reels curtos, com fontes e de forma apelativa. Falo para quem sente a vida a apertar e quer perceber quem decide e quem ganha com isso.',
       stats: [
-        { value: '24,5 mil', label: 'seguidores no Instagram' },
+        { value: '24,7 mil', label: 'seguidores no Instagram' },
         { value: '12 mil', label: 'seguidores no TikTok' },
-        { value: '4,3 M', label: 'visualizações nos últimos 3 meses (Instagram)' },
-        { value: '901 mil', label: 'contas alcançadas nos últimos 3 meses (Instagram)' },
-        { value: '157', label: 'Reels publicados' },
+        { value: '4,7 M', label: 'visualizações nos últimos 3 meses (Instagram)' },
+        { value: '921 mil', label: 'contas alcançadas nos últimos 3 meses (Instagram)' },
+        { value: '163', label: 'Reels publicados' },
       ],
-      statsNote: 'Dados da API do Instagram a 11 de novembro de 2026.',
+      statsNote: 'Dados da API do Instagram a 4 de dezembro de 2026.',
       sections: [
         {
           title: 'Como trabalho',

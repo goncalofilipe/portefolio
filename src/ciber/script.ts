@@ -96,6 +96,17 @@ export const finale = () =>
     { open: narrow() ? false : undefined },
   )
 
+// Ao abrir o media kit
+export const mediaKit = () =>
+  say(
+    t().cgKit,
+    [
+      { label: t().chipCopy, run: copyEmail },
+      { label: t().chipBack, run: closePlate },
+    ],
+    { open: !narrow() },
+  )
+
 export const hint = () => say(t().tip, lensChips())
 
 // Quando a grelha «Câmara e causa» entra no ecrã

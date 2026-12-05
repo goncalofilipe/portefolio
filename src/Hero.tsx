@@ -8,6 +8,7 @@ import PlateFx from './PlateFx'
 import imgIntro from '../assets/apresentacao.webp'
 import { clamp, lerp, smooth, usePrefersReducedMotion } from './lib/motion'
 import { hero } from './lib/hero'
+import { MEDIA_KIT_HASH } from './lib/route'
 import { useLang, usePlates, useT } from './i18n'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -505,6 +506,9 @@ export default function Hero({ paused, onOpen, onActive, onInHero, onReady }: Pr
               <p className="fl-intro__lead">{T.introLead}</p>
               <p className="fl-intro__body">{T.introBody}</p>
               <p className="fl-intro__more">{T.introMore}</p>
+              <a className="fl-intro__kit" href={MEDIA_KIT_HASH} aria-label={T.introKitAria}>
+                {T.introKit} <span aria-hidden="true">↗</span>
+              </a>
               <p className="fl-intro__cue">
                 {horizontal ? T.introCueTouch : T.introCue} <span aria-hidden="true">→</span>
               </p>

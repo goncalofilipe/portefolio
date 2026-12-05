@@ -497,3 +497,25 @@ html.is-hlock, html.is-hlock body { overflow: hidden; overscroll-behavior: none;
 @media (prefers-reduced-motion: reduce) {
   .fl-more, .fl-more span { animation: none; }
 }
+
+/* botão do media kit na apresentação (o cromado não recebe cliques; este sim) */
+.fl-intro__kit {
+  pointer-events: auto;
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--fl-ink);
+  color: var(--fl-bg);
+  border: 1px solid var(--fl-ink);
+  font: 500 10.5px/1 var(--fl-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.fl-intro__kit:hover { background: transparent; color: var(--fl-ink); }
+.fl-intro__kit:focus-visible { outline: 1px solid var(--fl-ink); outline-offset: 3px; }
+.fl-intro__text .fl-intro__cue { display: flex; width: max-content; }
