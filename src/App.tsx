@@ -4,12 +4,14 @@ import Mosaico from './Mosaico'
 import Fim from './Fim'
 import PlatePage from './PlatePage'
 import MediaKit from './MediaKit'
+import Projetos from './Projetos'
 import CiberGoncalo from './ciber/CiberGoncalo'
 import Prefs from './Prefs'
 import * as cg from './ciber/script'
 import { indexOf, PLATES } from './content'
 import { onLangChange, useLang, usePlates, useT } from './i18n'
 import { kitFor } from './media-kit-dados'
+import { projetosUi } from './projetos-dados'
 import { hero } from './lib/hero'
 import { openPlate, useRoute } from './lib/route'
 
@@ -17,8 +19,9 @@ export default function App() {
   const route = useRoute()
   const pageIndex = route.name === 'placa' ? indexOf(route.slug) : -1
   const onPage = pageIndex >= 0
-  const onKit = route.name === 'mediakit'
-  const covered = onPage || onKit // há uma página por cima do Início
+  // folhas por cima do Início que não são placas: o media kit e os projetos
+  const sheet = route.name === 'mediakit' || route.name === 'projetos' ? route.name : null
+  const covered = onPage || !!sheet // há uma página por cima do Início
   const fromRect = useRef<DOMRect | null>(null)
   const lastPage = useRef(-1)
   const ready = useRef(false)
@@ -26,9 +29,9 @@ export default function App() {
   const touched = useRef(false)
   const onPageRef = useRef(onPage)
   onPageRef.current = covered
-  const onKitRef = useRef(onKit)
-  onKitRef.current = onKit
-  const kitWasOpen = useRef(false)
+  const sheetRef = useRef(sheet)
+  sheetRef.current = sheet
+  const sheetWasOpen = useRef<string | null>(null)
   // dentro do carrossel (falso depois de a página passar para a grelha e o fecho)
   const [inHero, setInHero] = useState(true)
   const inHeroRef = useRef(true)
@@ -44,15 +47,16 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const name = onPage ? L[pageIndex].title : onKit ? kitFor(lang).docTitle : T.docHome
+    const name = onPage ? L[pageIndex].title : sheet === 'mediakit' ? kitFor(lang).docTitle : sheet === 'projetos' ? projetosUi(lang).docTitle : T.docHome
     document.title = `${name} · Gonçalo Filipe`
-  }, [onPage, onKit, pageIndex, L, T, lang])
+  }, [onPage, sheet, pageIndex, L, T, lang])
 
   // Mudança de língua (só acontece no Início): o avatar confirma na nova língua.
   useEffect(
     () =>
       onLangChange(() => {
-        if (onKitRef.current) cg.mediaKit()
+        if (sheetRef.current === 'mediakit') cg.mediaKit()
+        else if (sheetRef.current === 'projetos') cg.projetos()
         else if (ready.current && !onPageRef.current) cg.languageChanged(active.current)
       }),
     [],
@@ -66,17 +70,18 @@ export default function App() {
       hero.lock()
       cg.pageContext(pageIndex)
       lastPage.current = pageIndex
-    } else if (onKit) {
+    } else if (sheet) {
       touched.current = true
       hero.lock()
-      cg.mediaKit()
-      kitWasOpen.current = true
+      if (sheet === 'mediakit') cg.mediaKit()
+      else cg.projetos()
+      sheetWasOpen.current = sheetWasOpen.current ?? sheet
     } else {
       hero.unlock()
-      if (kitWasOpen.current) {
-        // volta ao botão que abriu o media kit
-        kitWasOpen.current = false
-        document.querySelector<HTMLElement>('.fl-intro__kit')?.focus({ preventScroll: true })
+      if (sheetWasOpen.current) {
+        // volta ao botão que abriu a primeira folha
+        document.querySelector<HTMLElement>(`[data-abre="${sheetWasOpen.current}"]`)?.focus({ preventScroll: true })
+        sheetWasOpen.current = null
         cg.greet()
       } else if (lastPage.current >= 0) {
         hero.focusCard(lastPage.current)
@@ -84,7 +89,7 @@ export default function App() {
       }
       fromRect.current = null
     }
-  }, [onPage, onKit, pageIndex])
+  }, [onPage, sheet, pageIndex])
 
   const onActive = useCallback(
     (i: number) => {
@@ -136,7 +141,8 @@ export default function App() {
         <Fim onSeen={onEndSeen} />
       </main>
       {onPage && <PlatePage index={pageIndex} from={fromRect.current} />}
-      {onKit && <MediaKit />}
+      {sheet === 'mediakit' && <MediaKit />}
+      {sheet === 'projetos' && <Projetos />}
       <Prefs visible={!covered && inHero} />
       <CiberGoncalo placement={onPage ? 'page' : 'home'} />
     </>

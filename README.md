@@ -23,9 +23,11 @@ O GitHub Pages está em "Deploy from a branch", a servir o branch `gh-pages`. O 
 | Grelha estática «Câmara e causa» (as restantes placas) | `src/Mosaico.tsx` |
 | Fecho com os contactos | `src/Fim.tsx` |
 | Página de placa | `src/PlatePage.tsx` |
+| Media kit (números do Instagram) | `src/media-kit-dados.ts` e `src/MediaKit.tsx` |
+| «Ver projetos» (textos e vídeos de demonstração) | `src/projetos-dados.ts` e `src/Projetos.tsx`; os clips estão em `assets/projetos/` e regravam-se com `~/DEV/demos/portefolio/clips.mjs` |
 | Estilos | `src/styles/` |
 
-Ligações diretas às páginas: `#/placa/<slug>` (por exemplo `#/placa/comunicador`).
+Ligações diretas às páginas: `#/placa/<slug>` (por exemplo `#/placa/comunicador`), `#/media-kit` e `#/projetos`.
 
 ## Imagens
 

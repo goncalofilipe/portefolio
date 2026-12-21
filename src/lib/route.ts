@@ -1,11 +1,13 @@
 import { useSyncExternalStore } from 'react'
 
-export type Route = { name: 'home' } | { name: 'placa'; slug: string } | { name: 'mediakit' }
+export type Route = { name: 'home' } | { name: 'placa'; slug: string } | { name: 'mediakit' } | { name: 'projetos' }
 
 export const MEDIA_KIT_HASH = '#/media-kit'
+export const PROJETOS_HASH = '#/projetos'
 
 const parse = (hash: string): Route => {
   if (hash.startsWith(MEDIA_KIT_HASH)) return { name: 'mediakit' }
+  if (hash.startsWith(PROJETOS_HASH)) return { name: 'projetos' }
   const m = hash.match(/^#\/placa\/([\w-]+)/)
   return m ? { name: 'placa', slug: m[1] } : { name: 'home' }
 }

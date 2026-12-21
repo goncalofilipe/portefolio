@@ -519,3 +519,7 @@ html.is-hlock, html.is-hlock body { overflow: hidden; overscroll-behavior: none;
 .fl-intro__kit:hover { background: transparent; color: var(--fl-ink); }
 .fl-intro__kit:focus-visible { outline: 1px solid var(--fl-ink); outline-offset: 3px; }
 .fl-intro__text .fl-intro__cue { display: flex; width: max-content; }
+.fl-intro__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.fl-intro__btns .fl-intro__kit { margin-top: 0; padding: 11px 13px; letter-spacing: 0.1em; gap: 6px; }
+.fl-intro__kit.is-line { background: transparent; color: var(--fl-ink); border-color: var(--fl-rule); }
+.fl-intro__kit.is-line:hover { background: var(--fl-ink); color: var(--fl-bg); border-color: var(--fl-ink); }

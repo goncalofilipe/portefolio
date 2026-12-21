@@ -96,6 +96,19 @@ export const finale = () =>
     { open: narrow() ? false : undefined },
   )
 
+// Ao abrir «Ver projetos»
+export const projetos = () =>
+  say(
+    t().cgProj,
+    [
+      { label: t().chipSite, run: wantSite },
+      { label: t().chipBack, run: closePlate },
+    ],
+    // aberto, o balão tapa os vídeos: só abre sozinho em ecrãs muito largos
+    { open: window.innerWidth >= 1700 },
+  )
+const wantSite = () => say(t().cgSite, [{ label: t().chipCopy, run: copyEmail }], { echo: t().chipSite, open: true })
+
 // Ao abrir o media kit
 export const mediaKit = () =>
   say(
