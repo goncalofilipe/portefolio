@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { N, PERSON } from './content'
 import { usePlates, useT } from './i18n'
+import Icon from './Icon'
 import PlateArt from './PlateArt'
 import PlateFx from './PlateFx'
 import { prefersReducedMotion } from './lib/motion'
@@ -9,6 +10,12 @@ import { closePlate, replacePlate } from './lib/route'
 import { copyText } from './lib/clipboard'
 
 type Props = { index: number; from: DOMRect | null }
+
+// A faceta já aparece por cima; se o kicker começa por ela («Comunicador · @…»), fica só o resto.
+const kickerSemFaceta = (kicker: string, era: string) => {
+  const [first, ...rest] = kicker.split(' · ')
+  return rest.length && first.trim().toLowerCase() === era.trim().toLowerCase() ? rest.join(' · ') : kicker
+}
 
 export default function PlatePage({ index, from }: Props) {
   const PLATES = usePlates()
@@ -89,24 +96,24 @@ export default function PlatePage({ index, from }: Props) {
         <article className="pg-body">
           <nav className="pg-bar" aria-label={T.pageNav}>
             <button ref={closeRef} type="button" className="pg-btn" onClick={closePlate}>
-              <span aria-hidden="true">←</span> {T.pageHome}
+              <Icon name="left" /> {T.pageHome}
             </button>
             <span className="pg-bar__no">
               {String(index + 1).padStart(2, '0')} / {N}
             </span>
             <span className="pg-bar__step">
               <button type="button" className="pg-btn is-icon" disabled={!prev} onClick={() => prev && replacePlate(prev.slug)} aria-label={prev ? `${T.pagePrev}: ${prev.title}` : T.pageNoPrev}>
-                ←
+                <Icon name="left" />
               </button>
               <button type="button" className="pg-btn is-icon" disabled={!next} onClick={() => next && replacePlate(next.slug)} aria-label={next ? `${T.pageNext}: ${next.title}` : T.pageNoNext}>
-                →
+                <Icon name="right" />
               </button>
             </span>
           </nav>
 
           <header className="pg-head">
             <p className="pg-era pg-reveal">{p.era}</p>
-            <p className="pg-kicker pg-reveal">{p.page.kicker}</p>
+            <p className="pg-kicker pg-reveal">{kickerSemFaceta(p.page.kicker, p.era)}</p>
             <h1 id={titleId} className="pg-title pg-reveal">
               {p.title}
             </h1>
@@ -162,7 +169,7 @@ export default function PlatePage({ index, from }: Props) {
             <p className="pg-links pg-reveal">
               {p.page.links.map((l) => (
                 <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
-                  {l.label} ↗
+                  {l.label} <Icon name="out" size={12} />
                 </a>
               ))}
             </p>
@@ -173,14 +180,14 @@ export default function PlatePage({ index, from }: Props) {
               <button type="button" className="pg-next" onClick={() => replacePlate(next.slug)}>
                 <span className="pg-next__k">{T.pageNext} · {next.era}</span>
                 <span className="pg-next__t">
-                  {next.title} <span aria-hidden="true">→</span>
+                  {next.title} <Icon name="right" size={22} />
                 </span>
               </button>
             ) : (
               <button type="button" className="pg-next" onClick={copyMail}>
                 <span className="pg-next__k">{T.pageEnd}</span>
                 <span className="pg-next__t" aria-live="polite">
-                  {copied ? T.emailCopied : PERSON.email} <span aria-hidden="true">{copied ? '✓' : '⧉'}</span>
+                  {copied ? T.emailCopied : PERSON.email} <Icon name={copied ? 'check' : 'copy'} size={22} />
                 </span>
               </button>
             )}

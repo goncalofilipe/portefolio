@@ -1,8 +1,5 @@
 /* Ciber Gonçalo: avatar em pixel art com balão de conversa */
 .cg {
-  --cg-bg: #141915;
-  --cg-ink: #e6eedf;
-  --cg-green: #9fe0a8;
   position: fixed;
   z-index: 20;
   right: clamp(12px, 2vw, 28px);
@@ -21,12 +18,12 @@
   width: 76px;
   height: 84px;
   padding: 0;
-  border: 1px solid rgba(159, 224, 168, 0.55);
+  border: 1px solid color-mix(in srgb, var(--cg-green) 55%, transparent);
   border-radius: 6px;
   background: var(--cg-bg);
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(10, 12, 10, 0.28), 0 0 0 4px rgba(20, 25, 21, 0.06);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--cg-bg) 28%, transparent), 0 0 0 4px color-mix(in srgb, var(--cg-bg) 6%, transparent);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .cg-avatar:hover { transform: translateY(-3px); }
@@ -42,7 +39,7 @@
 .cg-scan {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(to bottom, rgba(20, 25, 21, 0.18) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--cg-bg) 18%, transparent) 0 1px, transparent 1px 3px);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -52,14 +49,14 @@
   left: 0;
   right: 0;
   height: 30%;
-  background: linear-gradient(to bottom, transparent, rgba(159, 224, 168, 0.22), transparent);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cg-green) 22%, transparent), transparent);
   animation: cg-sweep 3.6s linear infinite;
 }
-@keyframes cg-sweep { from { top: -30%; } to { top: 100%; } }
+@keyframes cg-sweep { from { transform: translateY(-100%); } to { transform: translateY(333%); } } /* só transform: não pesa no processador */
 .cg.is-talking .cg-avatar img { animation: cg-talk 0.32s steps(2) infinite; }
 @keyframes cg-talk {
   0% { transform: translate(0, 0); filter: none; }
-  50% { transform: translate(0, -1px); filter: drop-shadow(1px 0 0 rgba(255, 60, 60, 0.55)) drop-shadow(-1px 0 0 rgba(60, 200, 255, 0.55)); }
+  50% { transform: translate(0, -1px); filter: drop-shadow(1px 0 0 color-mix(in srgb, var(--cg-glitch-a) 55%, transparent)) drop-shadow(-1px 0 0 color-mix(in srgb, var(--cg-glitch-b) 55%, transparent)); }
 }
 .cg-badge {
   position: absolute;
@@ -72,7 +69,7 @@
   box-shadow: 0 0 0 2px var(--cg-bg);
   animation: cg-ping 1.6s ease-out infinite;
 }
-@keyframes cg-ping { 0% { box-shadow: 0 0 0 2px var(--cg-bg), 0 0 0 2px rgba(200, 69, 44, 0.6); } 100% { box-shadow: 0 0 0 2px var(--cg-bg), 0 0 0 12px rgba(200, 69, 44, 0); } }
+@keyframes cg-ping { 0% { box-shadow: 0 0 0 2px var(--cg-bg), 0 0 0 2px color-mix(in srgb, var(--fl-accent) 60%, transparent); } 100% { box-shadow: 0 0 0 2px var(--cg-bg), 0 0 0 12px color-mix(in srgb, var(--fl-accent) 0%, transparent); } }
 
 .cg-bubble {
   position: relative;
@@ -81,7 +78,7 @@
   border-radius: 10px;
   background: var(--cg-bg);
   color: var(--cg-ink);
-  box-shadow: 0 18px 50px rgba(10, 12, 10, 0.3);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--cg-bg) 30%, transparent);
   animation: cg-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .cg-bubble::after {
@@ -103,7 +100,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 500 9.5px/1 var(--fl-mono);
+  font: 500 11px/1 var(--fl-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cg-green);
@@ -121,11 +118,11 @@
   font: 500 14px/1 var(--fl-mono);
   cursor: pointer;
 }
-.cg-min:hover { opacity: 1; background: rgba(230, 238, 223, 0.08); }
+.cg-min:hover { opacity: 1; background: color-mix(in srgb, var(--cg-ink) 8%, transparent); }
 .cg-echo {
   margin: 0 0 6px;
-  font: 500 10.5px/1.4 var(--fl-mono);
-  color: rgba(230, 238, 223, 0.5);
+  font: 500 11.5px/1.4 var(--fl-mono);
+  color: color-mix(in srgb, var(--cg-ink) 50%, transparent);
 }
 .cg-text {
   margin: 0;
@@ -143,11 +140,11 @@
 .cg-chip {
   appearance: none;
   padding: 8px 11px;
-  border: 1px solid rgba(230, 238, 223, 0.28);
+  border: 1px solid color-mix(in srgb, var(--cg-ink) 28%, transparent);
   border-radius: 999px;
   background: transparent;
   color: var(--cg-ink);
-  font: 500 10px/1.2 var(--fl-mono);
+  font: 500 11px/1.2 var(--fl-mono);
   letter-spacing: 0.06em;
   text-align: left;
   text-decoration: none;

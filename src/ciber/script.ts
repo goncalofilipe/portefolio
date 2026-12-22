@@ -36,14 +36,14 @@ export const plateIntro = (i: number, opts: { open?: boolean } = {}) => {
     { label: t().chipOpen, run: () => openPlate(p.slug) },
     { label: t().chipMore, run: () => plateMore(i) },
   ]
-  if (i < N - 1) chips.push({ label: t().chipNext, run: () => hero.goTo(i + 1) })
+  if (i < N - 1) chips.push({ label: t().chipNext, icon: 'right', run: () => hero.goTo(i + 1) })
   say(p.cg.intro, chips, { open: opts.open ?? (narrow() ? false : undefined) })
 }
 
 export const plateMore = (i: number) => {
   const p = plates()[i]
   const chips: Chip[] = [{ label: t().chipOpen, run: () => openPlate(p.slug) }]
-  if (i < N - 1) chips.push({ label: t().chipNext, run: () => hero.goTo(i + 1) })
+  if (i < N - 1) chips.push({ label: t().chipNext, icon: 'right', run: () => hero.goTo(i + 1) })
   say(p.cg.more, chips, { echo: t().chipMore, open: true })
 }
 
@@ -53,9 +53,9 @@ const pageChips = (i: number, asked: number[] = []): Chip[] => {
     .map((qa, k) => ({ qa, k }))
     .filter(({ k }) => !asked.includes(k))
     .map(({ qa, k }) => ({ label: qa.q, run: () => answer(i, k, asked) }))
-  if (i < N - 1) chips.push({ label: t().chipNextPage(P[i + 1].title), run: () => replacePlate(P[i + 1].slug) })
+  if (i < N - 1) chips.push({ label: t().chipNextPage(P[i + 1].title), icon: 'right', run: () => replacePlate(P[i + 1].slug) })
   else chips.push({ label: t().chipTalk, run: contact })
-  chips.push({ label: t().chipBack, run: closePlate })
+  chips.push({ label: t().chipBack, icon: 'left', iconBefore: true, run: closePlate })
   return chips
 }
 
@@ -75,14 +75,14 @@ export const contact = () =>
     t().contact(PERSON.email),
     [
       { label: t().chipCopy, run: copyEmail },
-      { label: 'LinkedIn', run: () => {}, href: PERSON.linkedin },
+      { label: 'LinkedIn', icon: 'out', run: () => {}, href: PERSON.linkedin },
     ],
     { echo: t().chipTalk, open: true },
   )
 
 const copyEmail = async () => {
   const ok = await copyText(PERSON.email)
-  say(ok ? t().chipCopied(PERSON.email) : t().emailCopyFailed + ': ' + PERSON.email, [{ label: 'LinkedIn', run: () => {}, href: PERSON.linkedin }], { echo: t().chipCopy, open: true })
+  say(ok ? t().chipCopied(PERSON.email) : t().emailCopyFailed + ': ' + PERSON.email, [{ label: 'LinkedIn', icon: 'out', run: () => {}, href: PERSON.linkedin }], { echo: t().chipCopy, open: true })
 }
 
 export const finale = () =>
@@ -102,7 +102,7 @@ export const projetos = () =>
     t().cgProj,
     [
       { label: t().chipSite, run: wantSite },
-      { label: t().chipBack, run: closePlate },
+      { label: t().chipBack, icon: 'left', iconBefore: true, run: closePlate },
     ],
     // aberto, o balão tapa os vídeos: só abre sozinho em ecrãs muito largos
     { open: window.innerWidth >= 1700 },
@@ -115,7 +115,7 @@ export const mediaKit = () =>
     t().cgKit,
     [
       { label: t().chipCopy, run: copyEmail },
-      { label: t().chipBack, run: closePlate },
+      { label: t().chipBack, icon: 'left', iconBefore: true, run: closePlate },
     ],
     { open: !narrow() },
   )

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { PERSON } from './content'
 import { setLang, useLang } from './i18n'
+import Icon from './Icon'
 import { KIT_LINKS, KIT_PHOTO, kitFor, type KitRows, type KitStat } from './media-kit-dados'
 import CopyEmail from './CopyEmail'
 import { prefersReducedMotion } from './lib/motion'
@@ -62,7 +63,7 @@ export default function MediaKit() {
       <div ref={scrollRef} className="mk-scroll" data-lenis-prevent>
         <nav className="mk-bar" aria-label={K.docTitle}>
           <button ref={backRef} type="button" className="pg-btn" onClick={closePlate}>
-            <span aria-hidden="true">←</span> {K.back}
+            <Icon name="left" /> {K.back}
           </button>
           <span className="mk-bar__t">{K.bar}</span>
           <span className="mk-lang" role="group" aria-label={K.langAria}>
@@ -80,7 +81,6 @@ export default function MediaKit() {
               <img src={KIT_PHOTO} alt={K.photoAlt} decoding="async" />
             </figure>
             <div className="mk-id__text">
-              <p className="mk-kicker mk-reveal">{K.kicker}</p>
               <h1 id="mk-title" className="mk-name mk-reveal">
                 {K.name}
               </h1>
@@ -100,7 +100,7 @@ export default function MediaKit() {
             <p className="mk-platforms">
               {K.platforms.map((p) => (
                 <a key={p.name} href={p.href} target="_blank" rel="noreferrer">
-                  <span>{p.name}</span> <b>{p.v}{p.mark}</b> <span aria-hidden="true">↗</span>
+                  <span>{p.name}</span> <b>{p.v}{p.mark}</b> <Icon name="out" size={12} />
                 </a>
               ))}
             </p>
@@ -129,7 +129,7 @@ export default function MediaKit() {
         </section>
 
         <div className="mk-ig">
-          <p className="mk-ig__t">{K.igT} · @goncalopmfilipe</p>
+          <h2 className="mk-ig__t">{K.igT}</h2>
           <p className="mk-label">{K.igSync}</p>
         </div>
 
@@ -189,18 +189,18 @@ export default function MediaKit() {
           <p className="mk-end__t">
             {K.endT1}
             <br />
-            <em>{K.endT2}</em>
+            <span className="hl">{K.endT2}</span>
           </p>
           <p className="mk-end__links">
             <CopyEmail className="fim__btn is-solid" />
             <a href={KIT_LINKS.instagram} className="fim__btn" target="_blank" rel="noreferrer">
-              Instagram ↗
+              Instagram <Icon name="out" size={12} />
             </a>
             <a href={KIT_LINKS.tiktok} className="fim__btn" target="_blank" rel="noreferrer">
-              TikTok ↗
+              TikTok <Icon name="out" size={12} />
             </a>
             <a href={PERSON.linkedin} className="fim__btn" target="_blank" rel="noreferrer">
-              LinkedIn ↗
+              LinkedIn <Icon name="out" size={12} />
             </a>
           </p>
         </footer>
@@ -216,7 +216,6 @@ function Stats({ stats }: { stats: KitStat[] }) {
         <div key={s.l} className="mk-stat" style={{ ['--i' as string]: i }}>
           <span className="mk-stat__l">{s.l}</span>
           <span className="mk-stat__v">{s.v}</span>
-          <span className="mk-stat__s">{s.s ?? '\u00a0'}</span>
         </div>
       ))}
     </div>

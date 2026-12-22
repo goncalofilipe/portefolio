@@ -10,10 +10,23 @@
   --fl-cream: #f3efe4; /* texto claro sobre fotografias e placas escuras: igual em todos os temas */
   --fl-dark: #24221e; /* texto escuro sobre pílulas claras: igual em todos os temas */
   --fl-accent: #c8452c;
-  /* tudo em Arial, pela legibilidade; os três nomes ficam para distinguir os papéis */
-  --fl-serif: Arial, Helvetica, sans-serif;
-  --fl-sans: Arial, Helvetica, sans-serif;
-  --fl-mono: Arial, Helvetica, sans-serif;
+  /* uma só família (Hanken Grotesk, OFL, alojada no site); os três nomes distinguem os papéis.
+     Para voltar à Arial basta trocar --fl-font. */
+  --fl-font: 'Hanken Grotesk Variable', Arial, Helvetica, sans-serif;
+  --fl-serif: var(--fl-font);
+  --fl-sans: var(--fl-font);
+  --fl-mono: var(--fl-font);
+  /* avatar Ciber Gonçalo e efeitos: iguais em todos os temas */
+  --cg-bg: #141915;
+  --cg-ink: #e6eedf;
+  --cg-green: #9fe0a8;
+  --cg-glitch-a: #ff3c3c;
+  --cg-glitch-b: #3cc8ff;
+  --fl-shadow: #000;
+  --fl-device: #141414; /* moldura do telemóvel nos projetos */
+  --fx-star: #fff6be;
+  --fx-star-glow: #ffd650;
+  --fx-rec: #ff3b30;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,7 +60,7 @@ html.is-locked { overflow: hidden; }
   align-items: center;
   padding: clamp(14px, 1.8vw, 22px) 0 12px;
   border-bottom: 1px solid var(--fl-rule);
-  font: 500 10.5px/1 var(--fl-mono);
+  font: 500 11.5px/1 var(--fl-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -87,14 +100,14 @@ html.is-locked { overflow: hidden; }
   padding: 0 16px;
 }
 .fl-caption__no, .fl-caption__note {
-  font: 500 10px/1 var(--fl-mono);
+  font: 500 11px/1 var(--fl-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fl-ink-soft);
 }
 .fl-caption__title {
   font-family: var(--fl-serif);
-  font-style: italic;
+  font-style: normal; /* títulos direitos (Hallmark 38ii) */
   font-size: clamp(18px, 1.5vw, 24px);
   line-height: 1.1;
   animation: fl-roll 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -142,7 +155,7 @@ html.is-locked { overflow: hidden; }
   bottom: clamp(18px, 3vh, 34px);
   margin: 0;
   text-align: center;
-  font: 500 10px/1 var(--fl-mono);
+  font: 500 11px/1 var(--fl-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fl-ink-soft);
@@ -186,7 +199,7 @@ html.is-locked { overflow: hidden; }
   display: grid;
   place-items: center;
   text-align: center;
-  font: 500 10px/1.6 var(--fl-mono);
+  font: 500 11px/1.6 var(--fl-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fl-ink-soft);
@@ -199,14 +212,14 @@ html.is-locked { overflow: hidden; }
   border-radius: 999px;
   background: var(--fl-cream);
   color: var(--fl-dark);
-  font: 500 9.5px/1 var(--fl-mono);
+  font: 500 11px/1 var(--fl-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.35s ease, transform 0.35s ease;
   pointer-events: none;
 }
+.js .fl-card__open { opacity: 0; } /* escondido só quando o script corre (Hallmark 62) */
 .fl-card.is-active .fl-card__open { opacity: 1; transform: none; }
 .fl-card:hover .fl-card__open { opacity: 1; transform: none; background: var(--fl-dark); color: var(--fl-cream); }
 
@@ -225,7 +238,7 @@ html.is-locked { overflow: hidden; }
   display: grid;
   place-items: center;
   background: var(--fl-bg);
-  font: 500 10.5px/1 var(--fl-mono);
+  font: 500 11.5px/1 var(--fl-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fl-ink-soft);
@@ -264,7 +277,7 @@ html.is-locked { overflow: hidden; }
   overflow: hidden;
   border-radius: 2px;
   background: var(--fl-surface);
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--fl-shadow) 45%, transparent);
 }
 .fl-intro__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fl-intro__text { flex: 1; min-width: 0; max-width: 360px; }
@@ -294,7 +307,7 @@ html.is-locked { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 500 10.5px/1 var(--fl-mono);
+  font: 500 11.5px/1 var(--fl-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -427,7 +440,7 @@ html, body, .fl-stage, .pg, .pg-bar, .pg-stat, .pg-stats__note { transition: bac
   padding: 5px 8px;
   background: transparent;
   color: var(--fl-ink-soft);
-  font: 700 10.5px/1 var(--fl-mono);
+  font: 700 11.5px/1 var(--fl-mono);
   letter-spacing: 0.12em;
   cursor: pointer;
 }
@@ -454,20 +467,20 @@ html, body, .fl-stage, .pg, .pg-bar, .pg-stat, .pg-stats__note { transition: bac
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid rgba(230, 238, 223, 0.28);
+  border: 1px solid color-mix(in srgb, var(--cg-ink) 28%, transparent);
   border-radius: 999px;
-  background: #141915;
-  color: #e6eedf;
-  font: 500 10.5px/1.2 var(--fl-mono);
+  background: var(--cg-bg);
+  color: var(--cg-ink);
+  font: 500 11.5px/1.2 var(--fl-mono);
   letter-spacing: 0.06em;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(10, 12, 10, 0.22);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--cg-bg) 22%, transparent);
   animation: fl-more-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .fl-more span { display: inline-block; animation: fl-more-bob 1.4s ease-in-out infinite; }
-.fl-more:hover { background: #9fe0a8; border-color: #9fe0a8; color: #141915; }
-.fl-more:focus-visible { outline: 2px solid #9fe0a8; outline-offset: 3px; }
+.fl-more:hover { background: var(--cg-green); border-color: var(--cg-green); color: var(--cg-bg); }
+.fl-more:focus-visible { outline: 2px solid var(--cg-green); outline-offset: 3px; }
 @keyframes fl-more-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fl-more-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
 
@@ -510,7 +523,7 @@ html.is-hlock, html.is-hlock body { overflow: hidden; overscroll-behavior: none;
   background: var(--fl-ink);
   color: var(--fl-bg);
   border: 1px solid var(--fl-ink);
-  font: 500 10.5px/1 var(--fl-mono);
+  font: 500 11.5px/1 var(--fl-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
@@ -523,3 +536,27 @@ html.is-hlock, html.is-hlock body { overflow: hidden; overscroll-behavior: none;
 .fl-intro__btns .fl-intro__kit { margin-top: 0; padding: 11px 13px; letter-spacing: 0.1em; gap: 6px; }
 .fl-intro__kit.is-line { background: transparent; color: var(--fl-ink); border-color: var(--fl-rule); }
 .fl-intro__kit.is-line:hover { background: var(--fl-ink); color: var(--fl-bg); border-color: var(--fl-ink); }
+
+/* ---------------------------------------------- auditoria Hallmark (dezembro 2026) */
+/* nunca scroll horizontal da página (o bloqueio do carrossel no telemóvel continua em .is-hlock) */
+html, body { overflow-x: clip; }
+/* ícones SVG (src/Icon.tsx) dentro de texto e botões */
+.icon { flex: none; display: inline-block; vertical-align: -0.14em; }
+/* retorno ao carregar em qualquer botão ou pílula */
+.pg-btn:active:not(:disabled), .fim__btn:active, .fl-intro__kit:active, .fl-more:active, .mk-platforms a:active,
+.pj-index a:active, .cg-chip:active, .prefs__lang-btn:active, .pg-next:active { transform: translateY(1px); }
+/* áreas de toque de 44 px no telemóvel, sem mudar o tamanho que se vê */
+@media (pointer: coarse) {
+  .prefs__swatches { gap: 12px; }
+  .prefs__swatch::before { content: ''; position: absolute; inset: -13px -6px; }
+  .prefs__lang-btn { position: relative; }
+  .prefs__lang-btn::before { content: ''; position: absolute; inset: -12px -2px; }
+}
+/* botões do site com 44 px de altura (as pílulas do avatar ficam mais pequenas: são interface de conversa) */
+.pg-btn, .fim__btn, .fl-intro__kit, .mk-platforms a, .pj-index a { min-height: 44px; }
+
+/* destaque num título: direito, na cor de acento (em vez de uma palavra em itálico) */
+.hl { color: var(--fl-accent); font-style: normal; }
+/* pílulas «Abrir» com ícone */
+.fl-card__open, .mo-card__open { display: inline-flex; align-items: center; gap: 5px; }
+.cg-chip { display: inline-flex; align-items: center; gap: 5px; }

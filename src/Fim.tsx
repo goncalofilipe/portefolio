@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { PERSON } from './content'
 import { useT } from './i18n'
+import Icon from './Icon'
 import CopyEmail from './CopyEmail'
 import { hero } from './lib/hero'
 
@@ -24,7 +25,7 @@ export default function Fim({ onSeen }: { onSeen: () => void }) {
       <h2 className="fim__title">
         {T.finalTitle1}
         <br />
-        <em>{T.finalTitle2}</em>
+        <span className="hl">{T.finalTitle2}</span>
       </h2>
       <p className="fim__body">{T.finalBody}</p>
       <div className="fim__actions">
@@ -39,7 +40,7 @@ export default function Fim({ onSeen }: { onSeen: () => void }) {
           TikTok
         </a>
         <button type="button" className="fim__btn" onClick={() => hero.toTop()}>
-          {T.btnTop} <span aria-hidden="true">↑</span>
+          {T.btnTop} <Icon name="up" />
         </button>
       </div>
       <p className="fim__foot">

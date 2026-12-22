@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { setLang, useLang } from './i18n'
+import Icon from './Icon'
 import { projetosFor, projetosUi, type Projeto } from './projetos-dados'
 import CopyEmail from './CopyEmail'
 import { prefersReducedMotion } from './lib/motion'
@@ -79,7 +80,7 @@ export default function Projetos() {
       <div ref={scrollRef} className="mk-scroll" data-lenis-prevent>
         <nav className="mk-bar" aria-label={U.docTitle}>
           <button ref={backRef} type="button" className="pg-btn" onClick={closePlate}>
-            <span aria-hidden="true">←</span> {U.back}
+            <Icon name="left" /> {U.back}
           </button>
           <span className="mk-bar__t">{U.bar}</span>
           <span className="mk-lang" role="group" aria-label={U.langAria}>
@@ -96,7 +97,7 @@ export default function Projetos() {
           <h1 id="pj-title" className="pj-title">
             {U.title1}
             <br />
-            <em>{U.title2}</em>
+            <span className="hl">{U.title2}</span>
           </h1>
           <p className="pj-lead">{U.lead}</p>
           <ol className="pj-index">
@@ -118,13 +119,13 @@ export default function Projetos() {
           <p className="mk-end__t">
             {U.endT1}
             <br />
-            <em>{U.endT2}</em>
+            <span className="hl">{U.endT2}</span>
           </p>
           <p className="pj-end__b">{U.endBody}</p>
           <p className="mk-end__links">
             <CopyEmail className="fim__btn is-solid" />
             <a href={MEDIA_KIT_HASH} className="fim__btn">
-              {U.kit} ↗
+              {U.kit} <Icon name="out" size={12} />
             </a>
           </p>
         </footer>
@@ -172,7 +173,7 @@ function Bloco({ p, i, U }: { p: Projeto; i: number; U: UI }) {
           {p.href && p.link && (
             <p className="mk-platforms">
               <a href={p.href} target="_blank" rel="noreferrer">
-                <span>{p.link}</span> <b>{p.host}</b> <span aria-hidden="true">↗</span>
+                <span>{p.link}</span> <b>{p.host}</b> <Icon name="out" size={12} />
               </a>
             </p>
           )}

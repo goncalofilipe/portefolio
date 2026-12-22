@@ -3,6 +3,7 @@ import { NC } from './content'
 import PlateArt from './PlateArt'
 import PlateFx from './PlateFx'
 import { usePlates, useT } from './i18n'
+import Icon from './Icon'
 import { hero } from './lib/hero'
 
 // Depois do carrossel do código: as restantes placas, todas à vista e clicáveis, sem scroll horizontal.
@@ -27,7 +28,7 @@ export default function Mosaico({ onOpen, onSeen }: { onOpen: (i: number) => voi
       <header className="mo-head">
         <p className="mo-kicker">{T.gridKicker}</p>
         <h2 id="mo-title" className="mo-title">
-          {T.gridTitle1} <em>{T.gridTitle2}</em>
+          {T.gridTitle1} <span className="hl">{T.gridTitle2}</span>
         </h2>
         <p className="mo-lead">{T.gridLead}</p>
       </header>
@@ -57,7 +58,7 @@ export default function Mosaico({ onOpen, onSeen }: { onOpen: (i: number) => voi
                     </>
                   )}
                   <span className="mo-card__open" aria-hidden="true">
-                    {T.open}
+                    {T.open} <Icon name="out" size={12} />
                   </span>
                 </span>
                 <span className="mo-card__text">

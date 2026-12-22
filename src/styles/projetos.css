@@ -22,7 +22,7 @@
   font-size: 15px;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
-.pj-index a span { font: 500 10px/1 var(--fl-mono); letter-spacing: 0.12em; color: var(--fl-ink-soft); }
+.pj-index a span { font: 500 11px/1 var(--fl-mono); letter-spacing: 0.12em; color: var(--fl-ink-soft); }
 .pj-index a:hover { background: var(--fl-ink); color: var(--fl-bg); border-color: var(--fl-ink); }
 .pj-index a:hover span { color: inherit; }
 .pj-index a:focus-visible { outline: 1px solid var(--fl-ink); outline-offset: 3px; }
@@ -46,7 +46,7 @@
 .pj-media figcaption { text-align: center; }
 .pj-media video { display: block; width: 100%; height: auto; background: var(--fl-surface); }
 
-.pj-browser > video, .pj-browser__bar { box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.55); }
+.pj-browser > video, .pj-browser__bar { box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--fl-shadow) 55%, transparent); }
 .pj-browser__bar {
   display: flex;
   align-items: center;
@@ -54,17 +54,17 @@
   height: 28px;
   padding: 0 12px;
   border-radius: 8px 8px 0 0;
-  background: #e4e1d9;
-  color: #6a665e;
-  font: 500 10.5px/1 var(--fl-mono);
+  background: color-mix(in srgb, var(--fl-ink) 9%, var(--fl-bg));
+  color: color-mix(in srgb, var(--fl-ink) 78%, var(--fl-bg)); /* contraste acima de 4,5:1 em todos os temas */
+  font: 500 11.5px/1 var(--fl-mono);
   letter-spacing: 0.04em;
 }
-.pj-browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9c4b8; }
+.pj-browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--fl-rule); }
 .pj-browser__bar span {
   margin: 0 auto;
   padding: 4px 14px;
   border-radius: 999px;
-  background: #f4f2ec;
+  background: var(--fl-bg);
   max-width: 60%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -76,8 +76,8 @@
 .pj-phone__frame {
   padding: 8px;
   border-radius: 30px;
-  background: #141414;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: var(--fl-device);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--fl-shadow) 60%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--fl-cream) 8%, transparent);
 }
 .pj-phone video { aspect-ratio: 390 / 844; object-fit: cover; border-radius: 23px; }
 

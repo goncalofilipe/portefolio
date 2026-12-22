@@ -31,12 +31,12 @@ img.fx-rec { animation: fx-kb 22s ease-in-out infinite alternate; }
   top: 41%;
   width: 34%;
   aspect-ratio: 1;
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 2px solid color-mix(in srgb, var(--fl-cream) 70%, transparent);
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0.35);
-  opacity: 0;
   animation: fx-ring 3.6s ease-out infinite;
 }
+.js .fx-ring { opacity: 0; } /* escondido só quando o script corre (Hallmark 62) */
 @keyframes fx-ring {
   0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
   15% { opacity: 0.8; }
@@ -49,7 +49,7 @@ img.fx-rec { animation: fx-kb 22s ease-in-out infinite alternate; }
   width: 12%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(0.6);
-  background: radial-gradient(circle, rgba(255, 246, 190, 0.95) 0 12%, rgba(255, 214, 80, 0.45) 30%, rgba(255, 214, 80, 0) 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--fx-star) 95%, transparent) 0 12%, color-mix(in srgb, var(--fx-star-glow) 45%, transparent) 30%, color-mix(in srgb, var(--fx-star-glow) 0%, transparent) 68%);
   mix-blend-mode: screen;
   animation: fx-twinkle 2.4s ease-in-out infinite;
 }
@@ -68,12 +68,12 @@ img.fx-rec { animation: fx-kb 22s ease-in-out infinite alternate; }
   gap: 0.6em;
   padding: 0.45em 0.8em;
   border-radius: 999px;
-  background: rgba(10, 10, 10, 0.55);
-  color: #fff;
+  background: color-mix(in srgb, var(--fl-shadow) 55%, transparent);
+  color: var(--fl-cream);
   font: 700 4.2cqw/1 var(--fl-mono);
   letter-spacing: 0.14em;
 }
-.fx-recbadge i { width: 0.75em; height: 0.75em; border-radius: 50%; background: #ff3b30; animation: fx-blink 1.2s steps(2, jump-none) infinite; }
+.fx-recbadge i { width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--fx-rec); animation: fx-blink 1.2s steps(2, jump-none) infinite; }
 @keyframes fx-blink { 50% { opacity: 0.15; } }
 
 @media (prefers-reduced-motion: reduce) {

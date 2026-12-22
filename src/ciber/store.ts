@@ -1,6 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
-export type Chip = { label: string; run: () => void; href?: string }
+import type { IconName } from '../Icon'
+
+// icon: depois do texto; iconBefore: antes (o «voltar»)
+export type Chip = { label: string; run: () => void; href?: string; icon?: IconName; iconBefore?: boolean }
 export type Msg = { id: number; text: string; echo?: string; chips: Chip[] }
 type State = { msg: Msg | null; open: boolean; unread: boolean }
 

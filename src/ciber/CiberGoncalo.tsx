@@ -3,6 +3,7 @@ import avatar from '../../assets/ciber-goncalo.png'
 import { prefersReducedMotion } from '../lib/motion'
 import { setOpen, useCiber } from './store'
 import { useT } from '../i18n'
+import Icon from '../Icon'
 
 // Escreve o texto letra a letra; um clique no texto mostra-o todo.
 function useTypewriter(text: string, id: number) {
@@ -41,7 +42,7 @@ export default function CiberGoncalo({ placement }: { placement: 'home' | 'page'
               {T.cgName} <i className="cg-dot" aria-hidden="true" />
             </span>
             <button type="button" className="cg-min" onClick={() => setOpen(false)} aria-label={T.cgMin}>
-              –
+              <Icon name="minus" />
             </button>
           </div>
           {msg.echo && <p className="cg-echo">&gt; {msg.echo}</p>}
@@ -58,10 +59,13 @@ export default function CiberGoncalo({ placement }: { placement: 'home' | 'page'
                 c.href ? (
                   <a key={c.label} className="cg-chip" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
                     {c.label}
+                    {c.icon && <Icon name={c.icon} size={12} />}
                   </a>
                 ) : (
                   <button key={c.label} type="button" className="cg-chip" onClick={c.run}>
+                    {c.icon && c.iconBefore && <Icon name={c.icon} size={12} />}
                     {c.label}
+                    {c.icon && !c.iconBefore && <Icon name={c.icon} size={12} />}
                   </button>
                 ),
               )}

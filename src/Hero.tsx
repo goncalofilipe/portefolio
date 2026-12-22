@@ -10,6 +10,7 @@ import { clamp, lerp, smooth, usePrefersReducedMotion } from './lib/motion'
 import { hero } from './lib/hero'
 import { MEDIA_KIT_HASH, PROJETOS_HASH } from './lib/route'
 import { useLang, usePlates, useT } from './i18n'
+import Icon from './Icon'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -350,6 +351,47 @@ export default function Hero({ paused, onOpen, onActive, onInHero, onReady }: Pr
     return () => ctx.revert()
   }, [ready, reduced])
 
+  // Telemóvel: o carrossel anda para o lado e isso não é óbvio. Uma vez por sessão, depois da entrada,
+  // o carrossel avança um pouco sozinho e volta, para mostrar o caminho. Pára se a pessoa tocar no ecrã.
+  useEffect(() => {
+    const sc = scrollerRef.current
+    if (!ready || reduced || !horizontal || !sc) return
+    try {
+      if (sessionStorage.getItem('fl-nudge')) return
+    } catch {
+      /* sem sessionStorage: mostra na mesma */
+    }
+    let tween: gsap.core.Timeline | null = null
+    const stop = () => {
+      tween?.kill()
+      sc.style.scrollSnapType = ''
+    }
+    const timer = window.setTimeout(() => {
+      if (sc.scrollLeft > 2 || window.scrollY > 4 || location.hash.length > 2) return
+      try {
+        sessionStorage.setItem('fl-nudge', '1')
+      } catch {
+        /* nada */
+      }
+      sc.style.scrollSnapType = 'none' // o encaixe puxava o carrossel de volta a meio do gesto
+      const dist = Math.min(sc.clientWidth * 0.28, sc.scrollWidth - sc.clientWidth)
+      tween = gsap
+        .timeline({ onComplete: stop })
+        .to(sc, { scrollLeft: dist, duration: 0.75, ease: 'power2.inOut' })
+        .to(sc, { scrollLeft: 0, duration: 0.65, ease: 'power2.inOut' }, '+=0.3')
+    }, 2200)
+    const onTouch = () => {
+      window.clearTimeout(timer) // quem já mexeu não precisa da dica
+      stop()
+    }
+    sc.addEventListener('touchstart', onTouch, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      sc.removeEventListener('touchstart', onTouch)
+      stop()
+    }
+  }, [ready, reduced, horizontal])
+
   /* ------------------------------------------------------------ ações */
   const scrollToY = (y: number, immediate = false) => {
     if (lenisRef.current) lenisRef.current.scrollTo(y, immediate ? { immediate: true, force: true } : { duration: 1.4, force: true })
@@ -484,7 +526,7 @@ export default function Hero({ paused, onOpen, onActive, onInHero, onReady }: Pr
             <span className="fl-caption__note">{plate.note}</span>
             {active === NC - 1 && (
               <button type="button" className="fl-more" onClick={() => goTo(NC)}>
-                {T.moreBelow} <span aria-hidden="true">↓</span>
+                {T.moreBelow} <Icon name="down" />
               </button>
             )}
           </div>
@@ -508,14 +550,14 @@ export default function Hero({ paused, onOpen, onActive, onInHero, onReady }: Pr
               <p className="fl-intro__more">{T.introMore}</p>
               <span className="fl-intro__btns">
                 <a className="fl-intro__kit" href={PROJETOS_HASH} data-abre="projetos" aria-label={T.introProjAria}>
-                  {T.introProj} <span aria-hidden="true">↗</span>
+                  {T.introProj} <Icon name="out" />
                 </a>
                 <a className="fl-intro__kit is-line" href={MEDIA_KIT_HASH} data-abre="mediakit" aria-label={T.introKitAria}>
-                  {T.introKit} <span aria-hidden="true">↗</span>
+                  {T.introKit} <Icon name="out" />
                 </a>
               </span>
               <p className="fl-intro__cue">
-                {horizontal ? T.introCueTouch : T.introCue} <span aria-hidden="true">→</span>
+                {horizontal ? T.introCueTouch : T.introCue} <Icon name="right" />
               </p>
             </div>
           </div>
@@ -573,7 +615,7 @@ export default function Hero({ paused, onOpen, onActive, onInHero, onReady }: Pr
                 </span>
                 {!p.art && !failed[i] && <PlateFx fx={p.fx} layer="card" />}
                 <span className="fl-card__open" aria-hidden="true">
-                  {T.open}
+                  {T.open} <Icon name="out" size={12} />
                 </span>
               </span>
             </button>
